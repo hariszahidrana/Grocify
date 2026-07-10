@@ -56,12 +56,12 @@ react-icons — Uniform scalable iconography sets.
 
 tailwindcss (v4.3+) — High-fidelity theme styling framework.
 ```
-
+<img width="1901" height="910" alt="home" src="https://github.com/user-attachments/assets/44c7c021-3dca-4ea4-ba71-128c62876634" />
 <img width="1585" height="892" alt="about-us" src="https://github.com/user-attachments/assets/b1edc2db-97ef-4509-ab5b-5f60606aef16" />
 <img width="1501" height="908" alt="Our Products" src="https://github.com/user-attachments/assets/cfcf9944-da50-45f9-95b9-71b9adc09d1c" />
 <img width="1472" height="900" alt="process" src="https://github.com/user-attachments/assets/db0cb98d-bbbf-44f5-bcae-4d247869c751" />
 <img width="1173" height="908" alt="contact-us" src="https://github.com/user-attachments/assets/9983bc46-d2f5-410f-b25b-26a116ce4af4" />
 <img width="1066" height="911" alt="likes" src="https://github.com/user-attachments/assets/f040089e-0969-456f-84f0-16013c5ce41a" />
 <img width="1061" height="914" alt="cart" src="https://github.com/user-attachments/assets/78ce2089-fc74-4a42-a527-522a792d9866" />
-<img width="1901" height="910" alt="home" src="https://github.com/user-attachments/assets/44c7c021-3dca-4ea4-ba71-128c62876634" />
+
 
