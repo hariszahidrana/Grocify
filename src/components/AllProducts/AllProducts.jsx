@@ -1,0 +1,12 @@
+import React from 'react'
+import CategoryPage from '../CatergoryPage/CategoryPage'
+import BgAll from '../../assets/all-banner.jpg'
+const AllProducts = () => {
+  return (
+    <div>
+     <CategoryPage title="All Products" bgImage={BgAll}/>
+    </div>
+  )
+}
+
+export default AllProducts

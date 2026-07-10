@@ -1,1 +1,167 @@
 @import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   TAILWIND V4 THEME — Custom animation tokens & keyframes
+═══════════════════════════════════════════════════════════ */
+@theme {
+
+  /* ── Animation shorthand tokens ── */
+  --animate-fade-in-up:    fade-in-up   0.65s ease-out both;
+  --animate-fade-in:       fade-in      0.55s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.6s ease-out both;
+  --animate-spin:          spin         1s   linear  infinite;
+
+  /* ── Keyframe definitions ── */
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes navbar-drop {
+    from { opacity: 0; transform: translateY(-100%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hero-badge {
+    from { opacity: 0; transform: scale(0.75) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-14px); }
+  }
+
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0   rgba(34, 197, 94, 0.45); }
+    70%  { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0   rgba(34, 197, 94, 0); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  @keyframes stat-pop {
+    0%   { opacity: 0; transform: translateY(24px) scale(0.85); }
+    70%  { transform: translateY(-4px) scale(1.04); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes underline-grow {
+    from { transform: scaleX(0); transform-origin: left; }
+    to   { transform: scaleX(1); transform-origin: left; }
+  }
+
+  @keyframes icon-bounce {
+    0%, 100% { transform: translateY(0); }
+    40%       { transform: translateY(-6px); }
+    60%       { transform: translateY(-3px); }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOUNT ANIMATION UTILITIES  (fire immediately on render)
+═══════════════════════════════════════════════════════════ */
+
+.animate-navbar-drop    { animation: navbar-drop  0.5s ease-out both; }
+.animate-hero-badge     { animation: hero-badge   0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-float          { animation: float        4.5s ease-in-out infinite; }
+.animate-pulse-ring     { animation: pulse-ring   2.2s ease-in-out infinite; }
+.animate-shimmer        {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+.animate-icon-bounce    { animation: icon-bounce  1.4s ease-in-out infinite; }
+.animate-fade-in-up     { animation: var(--animate-fade-in-up); }
+.animate-fade-in        { animation: var(--animate-fade-in); }
+.animate-slide-in-left  { animation: var(--animate-slide-in-left); }
+.animate-spin           { animation: var(--animate-spin); }
+
+/* Stat pop (stagger-friendly — use animation-delay inline) */
+.animate-stat-pop       { animation: stat-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL REVEAL SYSTEM
+   Usage: add a reveal class + the JS adds `.visible` via
+   IntersectionObserver to trigger the transition.
+═══════════════════════════════════════════════════════════ */
+
+/* ── Base hidden states ── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-52px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(52px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.85s ease-out;
+}
+
+/* ── Visible / active state ── */
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible,
+.reveal-fade.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Stagger delay utilities ── */
+.delay-75  { transition-delay:  75ms; }
+.delay-100 { transition-delay: 100ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-250 { transition-delay: 250ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-350 { transition-delay: 350ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+.delay-700 { transition-delay: 700ms; }
+.delay-800 { transition-delay: 800ms; }
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL BASE
+═══════════════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
