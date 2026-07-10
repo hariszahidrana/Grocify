@@ -1,10 +1,14 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import Banner from "../Banner/Banner";
 import ProductsList from "../ProductList/ProductsList";
 import ProductCard from "../ProductCard/ProductCard";
+import { selectSearchQuery } from "../../store/slices/searchSlice";
 
 const CategoryPage = ({ title, bgImage, categories = [] }) => {
-  const filteredItems =
+  const searchQuery = useSelector(selectSearchQuery);
+
+  const categoryFiltered =
     categories.includes("All") || categories.length === 0
       ? ProductsList
       : ProductsList.filter((item) =>
@@ -12,6 +16,12 @@ const CategoryPage = ({ title, bgImage, categories = [] }) => {
             (category) => item.category.toLowerCase() === category.toLowerCase()
           )
         );
+
+  const filteredItems = searchQuery.trim()
+    ? categoryFiltered.filter((item) =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : categoryFiltered;
 
   const renderProducts = filteredItems.map((product) => (
     <ProductCard

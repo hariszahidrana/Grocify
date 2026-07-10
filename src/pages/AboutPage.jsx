@@ -161,7 +161,7 @@ const AboutPage = () => {
           <ScrollReveal animation="reveal-up">
             <div className="mb-14 text-center"><Heading highlight="Meet" heading="The Team" /></div>
           </ScrollReveal>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto flex justify-center">
             {teamMembers.map((member, i) => (
               <ScrollReveal key={member.id} animation="reveal-scale" delay={i * 150}>
                 <div className="flex flex-col items-center text-center group cursor-pointer">

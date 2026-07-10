@@ -1,19 +1,28 @@
 import { useState } from "react";
 import React from "react";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 import Heading from "../Heading/Heading";
 import ProductsList from "../ProductList/ProductsList";
 import ProductCard from "../ProductCard/ProductCard";
 import ScrollReveal from "../ScrollReveal/ScrollReveal";
+import { selectSearchQuery } from "../../store/slices/searchSlice";
 
 const Products = () => {
   const categories = ["All", "Fruits", "Vegetables", "Dairy", "SeaFood"];
   const [activeTab, setActiveTab] = useState("All");
+  const searchQuery = useSelector(selectSearchQuery);
 
-  const filteredProducts = ProductsList.filter((product) => {
+  const categoryFiltered = ProductsList.filter((product) => {
     if (activeTab === "All") return true;
     return product.category.toLowerCase() === activeTab.toLowerCase();
   });
+
+  const filteredProducts = searchQuery.trim()
+    ? categoryFiltered.filter((product) =>
+        product.name.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : categoryFiltered;
 
   return (
     <section className="overflow-hidden">

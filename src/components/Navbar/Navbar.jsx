@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { FaHeart } from "react-icons/fa6";
 import { HiShoppingBag } from "react-icons/hi2";
 import { IoSearch, IoMenu, IoClose } from "react-icons/io5";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { setSearchQuery } from "../../store/slices/searchSlice";
+import { setSearchQuery, selectSearchQuery } from "../../store/slices/searchSlice";
 import { selectCartCount } from "../../store/slices/cartSlice";
 import { selectWishlistCount } from "../../store/slices/wishlistSlice";
 
@@ -18,13 +18,23 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dispatch = useDispatch();
+  const navigate  = useNavigate();
   const cartCount     = useSelector(selectCartCount);
   const wishlistCount = useSelector(selectWishlistCount);
+  const searchQuery   = useSelector(selectSearchQuery);
 
   const handleSearch = (e) => {
-    const value = e.target.value;
-    dispatch(setSearchQuery(value));
-    console.log("[Grocify Search]:", value);
+    dispatch(setSearchQuery(e.target.value));
+  };
+
+  const handleSearchSubmit = () => {
+    if (searchQuery.trim()) {
+      navigate("/allproducts");
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") handleSearchSubmit();
   };
 
   return (
@@ -73,10 +83,12 @@ const Navbar = () => {
             <input
               type="text"
               placeholder="Search..."
+              value={searchQuery}
               onChange={handleSearch}
+              onKeyDown={handleKeyDown}
               className="w-60 rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-sm text-zinc-700 outline-none transition-all duration-300 focus:border-green-500 focus:w-72 focus:shadow-sm"
             />
-            <button type="button" className="absolute right-3 text-zinc-500 text-lg hover:text-green-500 transition-all duration-200 hover:scale-110">
+            <button type="button" onClick={handleSearchSubmit} className="absolute right-3 text-zinc-500 text-lg hover:text-green-500 transition-all duration-200 hover:scale-110">
               <IoSearch />
             </button>
           </div>
@@ -158,10 +170,12 @@ const Navbar = () => {
           <input
             type="text"
             placeholder="Search..."
+            value={searchQuery}
             onChange={handleSearch}
+            onKeyDown={handleKeyDown}
             className="flex-1 bg-transparent text-sm outline-none placeholder:text-zinc-500"
           />
-          <button type="button" className="text-zinc-700 hover:text-green-500 transition-colors">
+          <button type="button" onClick={handleSearchSubmit} className="text-zinc-700 hover:text-green-500 transition-colors">
             <IoSearch className="text-xl" />
           </button>
         </div>
